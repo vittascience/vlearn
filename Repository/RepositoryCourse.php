@@ -197,4 +197,26 @@ class RepositoryCourse extends EntityRepository
         $results = $queryBuilder->getQuery()->getSingleScalarResult();
         return $results;
     }
+
+    /** Ressources publiées (publiques ou non répertoriées) et non supprimées. */
+    public function countPublished(): int
+    {
+        return (int) $this->createQueryBuilder('c')
+            ->select('COUNT(c.id)')
+            ->where('c.rights IN (1, 2)')
+            ->andWhere('c.deleted = false')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /** @return array<array{id:int, lang:?string, createdAt:?\DateTimeInterface, updatedAt:?\DateTimeInterface}> ressources publiées pour le sitemap */
+    public function sitemapEntries(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select('c.id, c.lang, c.createdAt, c.updatedAt')
+            ->where('c.rights IN (1, 2)')
+            ->andWhere('c.deleted = false')
+            ->getQuery()
+            ->getArrayResult();
+    }
 }

@@ -13,11 +13,11 @@ class CourseLinkPlaylist
     #[ORM\Column(type: 'integer')]
     private $id;
 
-    #[ORM\JoinColumn(name: 'course_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'course_id', nullable: false, referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: \Learn\Entity\Course::class)]
     private $courseId;
 
-    #[ORM\JoinColumn(name: 'playlist_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'playlist_id', nullable: false, referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: \Learn\Entity\Playlist::class)]
     private $playlistId;
 

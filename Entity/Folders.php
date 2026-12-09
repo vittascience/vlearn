@@ -18,14 +18,14 @@ class Folders implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var string
      */
-    #[ORM\Column(name: 'name', type: 'string', length: 30, nullable: false)]
+    #[ORM\Column(name: 'name', type: 'string', length: 255, nullable: false)]
     private $name;
 
     /**
      * @var Folders
      */
     #[ORM\JoinColumn(name: 'parent_folder', nullable: true, referencedColumnName: 'id', onDelete: 'CASCADE')]
-    #[ORM\OneToOne(targetEntity: \Learn\Entity\Folders::class)]
+    #[ORM\ManyToOne(targetEntity: \Learn\Entity\Folders::class)]
     private $parentFolder = null;
 
 

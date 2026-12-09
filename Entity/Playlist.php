@@ -17,13 +17,13 @@ class Playlist
     /**
      * @var string
      */
-    #[ORM\Column(name: 'title', type: 'string', length: 1000, nullable: false)]
+    #[ORM\Column(name: 'title', type: 'string', length: 255, nullable: false)]
     private $title;
 
     /**
      * @var string
      */
-    #[ORM\Column(name: 'description', type: 'string', length: 1000, nullable: true)]
+    #[ORM\Column(name: 'description', type: 'string', length: 255, nullable: true)]
     private $description;
 
     /**
@@ -36,13 +36,13 @@ class Playlist
     /**
      * @var \DateTime
      */
-    #[ORM\Column(name: 'created_at', type: 'datetime', columnDefinition: 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP')]
+    #[ORM\Column(name: 'created_at', type: 'datetime', options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()], columnDefinition: 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP')]
     private $createdAt;
 
     /**
      * @var \DateTime
      */
-    #[ORM\Column(name: 'updated_at', type: 'datetime', columnDefinition: 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP')]
+    #[ORM\Column(name: 'updated_at', type: 'datetime', options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()], columnDefinition: 'TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP')]
     private $updatedAt;
 
     /**
@@ -55,6 +55,9 @@ class Playlist
     public function __construct($title)
     {
         $this->title = $title;
+        $this->createdAt = new \DateTime();
+        $this->updatedAt = new \DateTime();
+        $this->rights = 0;
     }
 
     

@@ -20,6 +20,7 @@ class Comment
     #[ORM\GeneratedValue]
     #[ORM\Column(type: 'integer')]
     private $id;
+    #[ORM\JoinColumn(name: 'tutorial_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: Course::class, inversedBy: 'comment')]
     private $tutorial;
     
@@ -36,17 +37,17 @@ class Comment
     #[ORM\ManyToOne(targetEntity: \Learn\Entity\Comment::class)]
     private $commentAnswered = null;
 
-    #[ORM\Column(type: 'string')]
+    #[ORM\Column(type: 'text')]
     private $message;
     /**
      * @var \DateTime
      */
-    #[ORM\Column(name: 'created_at', type: 'datetime', columnDefinition: 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP')]
+    #[ORM\Column(name: 'created_at', type: 'datetime', nullable: true, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()], columnDefinition: 'TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP')]
     private $createdAt;
     /**
      * @var \DateTime
      */
-    #[ORM\Column(name: 'updated_at', type: 'datetime', columnDefinition: 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP')]
+    #[ORM\Column(name: 'updated_at', type: 'datetime', nullable: true, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()], columnDefinition: 'TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP')]
     private $updatedAt;
     public function __construct()
     {

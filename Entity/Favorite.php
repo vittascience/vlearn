@@ -15,6 +15,7 @@ class Favorite
 {
     #[ORM\Id]
     #[ORM\ManyToOne(targetEntity: \User\Entity\User::class, inversedBy: 'favorite')]
+    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     private $user;
 
     #[ORM\Id]

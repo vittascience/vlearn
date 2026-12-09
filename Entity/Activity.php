@@ -40,7 +40,7 @@ class Activity implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var string
      */
-    #[ORM\Column(name: 'content', type: 'string', length: 10000, nullable: false, options: ['default' => 'No content'])]
+    #[ORM\Column(name: 'content', type: 'string', length: 20000, nullable: false, options: ['default' => 'No content'])]
     private $content = "no content";
 
     /**
@@ -67,7 +67,7 @@ class Activity implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var String
      */
-    #[ORM\Column(name: 'solution', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'solution', type: 'text', length: 65535, nullable: true)]
     private $solution;
 
     /**
@@ -100,7 +100,7 @@ class Activity implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var \DateTime
      */
-    #[ORM\Column(name: 'created_at', type: 'datetime', nullable: false)]
+    #[ORM\Column(name: 'created_at', type: 'datetime', nullable: true)]
     private $createdAt = null;
 
     /**

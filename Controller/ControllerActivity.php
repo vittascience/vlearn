@@ -398,11 +398,12 @@ class ControllerActivity extends Controller
                 return $folder;
             },
             "delete_folder" => function () {
-                $id = htmlspecialchars($_POST['id']);
+                $folder = $this->entityManager->getRepository(Folders::class)->find((int) ($_POST['id'] ?? 0));
+                if (!$folder || empty($_SESSION['id'])) {
+                    return ['error' => 'notAllowed'];
+                }
 
-                $folder = $this->entityManager->getRepository(Folders::class)->find($id);
-
-                $requester_id = $_SESSION['id'];
+                $requester_id = (int) $_SESSION['id'];
                 $creator_id = $folder->getUser();
                 $Allowed = $this->isAllowed($creator_id->getId(), $requester_id);
 

@@ -17,6 +17,7 @@ class Lesson
     private $chapter;
 
     #[ORM\Id]
+    #[ORM\JoinColumn(name: 'tutorial_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     #[ORM\ManyToOne(targetEntity: Course::class, inversedBy: 'lesson')]
     private $tutorial;
 

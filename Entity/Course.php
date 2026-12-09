@@ -85,7 +85,7 @@ class Course implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var integer
      */
-    #[ORM\Column(name: 'support', type: 'integer', nullable: true, options: ['default' => 0])]
+    #[ORM\Column(name: 'support', type: 'integer', options: ['default' => 0])]
     private $support;
     /**
      * @var string
@@ -100,12 +100,12 @@ class Course implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var \DateTime
      */
-    #[ORM\Column(name: 'created_at', type: 'datetime', columnDefinition: 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP')]
+    #[ORM\Column(name: 'created_at', type: 'datetime', nullable: true, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()], columnDefinition: 'TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP')]
     private $createdAt;
     /**
      * @var \DateTime
      */
-    #[ORM\Column(name: 'updated_at', type: 'datetime', columnDefinition: 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP')]
+    #[ORM\Column(name: 'updated_at', type: 'datetime', nullable: true, options: ['default' => new \Doctrine\DBAL\Schema\DefaultExpression\CurrentTimestamp()], columnDefinition: 'TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP')]
     private $updatedAt;
     /**
      * @var bool
@@ -144,7 +144,7 @@ class Course implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var String
      */
-    #[ORM\Column(name: 'optional_data', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'optional_data', type: 'text', length: 65535, nullable: true)]
     private $optionalData = null;
 
     /**
