@@ -354,7 +354,7 @@ class ControllerActivity extends Controller
             },
             "create_folder" => function () {
                 if (empty($_SESSION['id'])) return ['error' => 'notAuthenticated'];
-                $name = htmlspecialchars($_POST['name']);
+                $name = strip_tags(trim($_POST['name'] ?? ''));
                 $parent = htmlspecialchars($_POST['parent']);
 
                 
@@ -376,7 +376,7 @@ class ControllerActivity extends Controller
             },
             "update_folder" => function () {
 
-                $name = htmlspecialchars($_POST['name']);
+                $name = strip_tags(trim($_POST['name'] ?? ''));
                 $id = htmlspecialchars($_POST['id']);
 
                 $folder = $this->entityManager->getRepository(Folders::class)->find($id);

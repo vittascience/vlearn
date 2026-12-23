@@ -295,7 +295,7 @@ class ControllerNewActivities extends Controller
                 $response = !empty($_POST['response']) ? $_POST['response'] : null;
 
                 // Teacher's part
-                $commentary = !empty($_POST['commentary']) ? htmlspecialchars(strip_tags(trim($_POST['commentary']))) : '';
+                $commentary = !empty($_POST['commentary']) ? strip_tags(trim($_POST['commentary'])) : '';
                 $note = !empty($_POST['note']) ? intval($_POST['note']) : 0;
 
 
@@ -636,7 +636,7 @@ class ControllerNewActivities extends Controller
 
                 $tagName = !empty($_POST['tag_name']) ? ($_POST['tag_name']) : null;
                 // sanitize
-                $tagName = htmlspecialchars($tagName);
+                $tagName = strip_tags(trim($tagName));
 
                 if (empty($tagName)) {
                     return ["error" => "Tag name not found"];
@@ -658,7 +658,7 @@ class ControllerNewActivities extends Controller
                 $tagName = !empty($_POST['tag_name']) ? ($_POST['tag_name']) : null;
                 // sanitize 
                 $tagId = htmlspecialchars($tagId);
-                $tagName = htmlspecialchars($tagName);
+                $tagName = strip_tags(trim($tagName));
 
                 if (empty($tagId)) {
                     return ["error" => "Tag id not found"];
